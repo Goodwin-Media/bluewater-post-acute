@@ -110,7 +110,7 @@ const homeServices = services.filter((s) => s.showOnHome)
 
   <section class="sec" style="background:#fff" id="gallery">
     <div class="w" style="display:flex;flex-direction:column;gap:32px">
-      <div class="center"><h2 class="h2">A look inside Bluewater</h2><p class="lead">From our sunny outdoor courtyard to comfortable private rooms, every space is designed for a smooth recovery.</p></div>
+      <div class="center"><h2 class="h2">A look inside Bluewater</h2><p class="lead">From our sunny outdoor patio to our therapy gym and dining room, every space is designed for a smooth recovery.</p></div>
       <div class="grid gal" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
         {h.gallery.map((g: any) => <figure><img src={g.image} alt={g.caption} loading="lazy" /><figcaption>{g.caption}</figcaption></figure>)}
       </div>
@@ -137,7 +137,7 @@ const homeServices = services.filter((s) => s.showOnHome)
 
   <section class="sec" id="life">
     <div class="w split">
-      <img class="photo" src={h.lifeImage} alt="Residents planting herbs in the courtyard garden with a visiting granddaughter" style="height:500px" loading="lazy" />
+      <img class="photo" src={h.lifeImage} alt="Residents and family celebrating a birthday with a nurse in the dayroom" style="height:500px" loading="lazy" />
       <div class="stack">
         <span class="eye">Life at Bluewater</span>
         <h2 class="h2">Staying active, social and connected</h2>

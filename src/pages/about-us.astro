@@ -13,7 +13,7 @@ const [site, h, leaders] = await Promise.all([getSite(), getHome(), getLeaders()
         <span class="eye">A new chapter</span>
         <h2 class="h2">{h.chapterTitle}</h2>
         {h.chapterText.map((t: string) => <p class="lead">{t}</p>)}
-        <p class="lead">Whether you are relaxing in our sunny outdoor courtyard or resting in a comfortable private room, you will find a warm, supportive space designed for a smooth recovery.</p>
+        <p class="lead">Whether you are relaxing on our sunny outdoor patio or resting in your room, you will find a warm, supportive space designed for a smooth recovery.</p>
         <p style="font-size:13px;color:#5f6f7e">Formerly {site.formerName}.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px">

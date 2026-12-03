@@ -48,15 +48,15 @@ export const home = {
     { title: 'Family stays involved', body: 'Families are welcome in therapy sessions and receive caregiver education and training.' },
   ],
   gallery: [
-    { image: '/seed/courtyard.jpg', caption: 'Outdoor courtyard' },
-    { image: '/seed/private-room.jpg', caption: 'Private room' },
+    { image: '/seed/courtyard.jpg', caption: 'Outdoor patio' },
+    { image: '/seed/private-room.jpg', caption: 'Resident room' },
     { image: '/seed/therapy-gym.jpg', caption: 'Therapy gym' },
     { image: '/seed/dining.jpg', caption: 'Dining room' },
   ],
-  lifeImage: '/seed/garden.jpg',
+  lifeImage: '/seed/life-birthday.jpg',
   activities: [
-    'Musical performances', 'Gardening', 'Field trips & outings', 'Fitness & stretching', 'Trivia & games',
-    'Religious meetings', 'Current events', 'Resident & family councils', 'Volunteer program', 'Community celebrations',
+    'Holiday & birthday parties', 'Movies & TV', 'Musical performances', 'Fitness & stretching',
+    'Trivia & games', 'Religious meetings', 'Volunteer program',
   ],
   stats: [
     { value: '4★', label: 'CMS Quality Measures rating' },
@@ -200,16 +200,15 @@ export const services: Service[] = [
   {
     slug: 'activities',
     title: 'Activities',
-    summary: 'A full calendar of events, outings and celebrations that keep residents active and connected with family.',
-    image: '/seed/garden.jpg',
+    summary: 'Parties, games and gatherings that keep residents active, social and connected with family.',
+    image: '/seed/life-birthday.jpg',
     intro: 'Staying active and socially engaged matters for every resident’s health and well-being. Regular events bring families together and keep residents physically and mentally engaged.',
     sections: [
       {
         heading: 'We provide',
         bullets: [
-          'Active resident and family councils', 'Musical performances', 'Current events updates', 'Reading the newspaper',
-          'Singing exercises', 'Fitness and stretching', 'Religious meetings', 'Entertainment, games and trivia', 'History',
-          'Gardening', 'Field trips and outings', 'Volunteer involvement',
+          'Holiday and birthday parties', 'Movies and TV', 'Musical performances', 'Fitness and stretching',
+          'Games and trivia', 'Religious meetings', 'Volunteer involvement',
         ],
       },
     ],
