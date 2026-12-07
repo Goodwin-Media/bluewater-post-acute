@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /studio/
-Disallow: /thank-you/
 
 Sitemap: https://bluewaterpostacute.com/sitemap-index.xml

@@ -15,6 +15,19 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Keep the CMS editor and the form confirmation page out of search and AI
+# indexes with noindex headers instead of robots.txt Disallow, so crawlers can
+# read the noindex and robots.txt allows every bot everywhere.
+[[headers]]
+  for = "/studio/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/thank-you/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 [[headers]]
   for = "/*"
   [headers.values]
