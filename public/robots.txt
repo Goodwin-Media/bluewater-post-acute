@@ -1,4 +1,7 @@
+# Content signals (https://contentsignals.org): search = search indexing,
+# ai-input = use in AI answers (RAG/grounding), ai-train = model training.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://bluewaterpostacute.com/sitemap-index.xml
