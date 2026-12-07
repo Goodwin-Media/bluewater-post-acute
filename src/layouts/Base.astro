@@ -33,6 +33,7 @@ const business = {
   geo: {'@type': 'GeoCoordinates', latitude: 26.0432496, longitude: -80.1499788},
   medicalSpecialty: ['Physical therapy', 'Occupational therapy', 'Speech therapy'],
   numberOfBeds: (s as any).beds,
+  sameAs: s.profiles?.filter(Boolean).length ? s.profiles.filter(Boolean) : undefined,
 }
 const path = Astro.url.pathname
 ---

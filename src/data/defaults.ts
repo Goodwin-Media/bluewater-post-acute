@@ -17,6 +17,7 @@ export const site = {
   careersUrl:
     'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6cce395c-2392-4106-a2e8-7c1489b89156&ccId=9206980123213_2&lang=en_US',
   mapsUrl: 'https://www.google.com/maps/place/440+Phippen+Waiters+Rd,+Dania+Beach,+FL+33004',
+  profiles: [] as string[],
 };
 
 export const home = {

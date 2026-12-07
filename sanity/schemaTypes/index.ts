@@ -19,6 +19,13 @@ export const siteSettings = defineType({
     defineField({name: 'zip', type: 'string'}),
     defineField({name: 'ga4Id', title: 'Google Analytics 4 ID', type: 'string'}),
     defineField({name: 'careersUrl', title: 'Careers link', type: 'url'}),
+    defineField({
+      name: 'profiles',
+      title: 'Listing and social profile links',
+      description: 'Google Business Profile, Yelp, Facebook, Medicare Care Compare, etc. Added to the site schema (sameAs) so search and AI engines connect them to this site.',
+      type: 'array',
+      of: [{type: 'url'}],
+    }),
   ],
 })
 
