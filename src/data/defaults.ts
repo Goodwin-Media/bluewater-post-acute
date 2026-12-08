@@ -237,6 +237,13 @@ export const services: Service[] = [
   },
 ];
 
+// FAQs always shown (added after any CMS-managed FAQs) so key questions
+// families ask AI assistants are answered on the site.
+export const extraFaqs = [
+  { q: 'Does Bluewater provide rehabilitation after a stroke?', a: 'Yes. Our in-house physical therapists work on strength, mobility and motor control after a stroke, our occupational therapists help residents relearn daily activities, and our speech therapists help restore communication, swallowing and cognition. Each resident gets an individualized plan, and families are welcome to join therapy sessions and caregiver training.' },
+  { q: 'Can you provide IV therapy after a hospital stay or surgery?', a: 'Yes. Our nursing team provides IV therapy, including fluids, specialty medications and nutritional supplements as prescribed by your physician, with registered nurses on duty 24 hours a day. Call us to talk through your specific orders before discharge.' },
+];
+
 export const leaders = [
   { name: 'Joel Connors', role: 'Administrator', bio: 'Joel leads the day-to-day life of the facility, making sure residents and families feel heard, supported and at home.', photo: '/team/joel.jpg' },
   { name: 'Guylene Joseph', role: 'Director of Nursing', bio: 'Guylene guides our nursing team with a focus on consistent, compassionate care around the clock.', photo: '/team/guylene.jpg' },

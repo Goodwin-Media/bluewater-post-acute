@@ -2,7 +2,7 @@
 import {SHOW_TOURS} from '../lib/flags'
 import '../styles/global.css'
 import Icon from '../components/Icon.astro'
-import {getSite, previewMode} from '../lib/content'
+import {getSite, getLeaders, previewMode} from '../lib/content'
 import {VisualEditing} from '@sanity/astro/visual-editing'
 
 interface Props {
@@ -13,6 +13,7 @@ interface Props {
 }
 const {title, description, image, schema = []} = Astro.props
 const s = await getSite()
+const team = await getLeaders()
 const fullTitle = title ? `${title} | ${s.name}` : `${s.name} | Skilled Nursing & Rehab in Dania Beach, FL`
 const desc =
   description ||
@@ -33,6 +34,8 @@ const business = {
   geo: {'@type': 'GeoCoordinates', latitude: 26.0432496, longitude: -80.1499788},
   medicalSpecialty: ['Physical therapy', 'Occupational therapy', 'Speech therapy'],
   numberOfBeds: (s as any).beds,
+  identifier: {'@type': 'PropertyValue', propertyID: 'CMS Certification Number (CCN)', value: '105296'},
+  employee: team.map((l: any) => ({'@type': 'Person', name: l.name, jobTitle: l.role, ...(/\bMD\b/.test(l.name) ? {honorificSuffix: 'MD'} : {})})),
   sameAs: s.profiles?.filter(Boolean).length ? s.profiles.filter(Boolean) : undefined,
 }
 const path = Astro.url.pathname

@@ -71,7 +71,11 @@ export async function getHome() {
     lifeImage: img(pick(h?.lifeImage, x.lifeImage)),
     activities: pick(h?.activities, x.activities),
     stats: pick(h?.stats, x.stats),
-    faqs: pick(h?.faqs, x.faqs),
+    faqs: (() => {
+      const base = pick(h?.faqs, x.faqs) as {q: string; a: string}[]
+      const seen = new Set(base.map((f) => stegaClean(f.q)?.toLowerCase()))
+      return [...base, ...d.extraFaqs.filter((f) => !seen.has(f.q.toLowerCase()))]
+    })(),
   }
 }
 

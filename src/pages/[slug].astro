@@ -3,7 +3,7 @@ import {SHOW_TOURS} from '../lib/flags'
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import TourForm from '../components/TourForm.astro'
-import {getPage, getServices, getSite} from '../lib/content'
+import {getLeaders, getPage, getServices, getSite} from '../lib/content'
 import {legalPages} from '../data/defaults'
 import {portable, lines} from '../lib/pt'
 import {telHref} from '../lib/tel'
@@ -26,6 +26,19 @@ if (!kind) {
 const site = await getSite()
 const tel = telHref(site.phone)
 const page = kind === 'page' ? await getPage(Astro.params.slug!) : null
+const leaders = await getLeaders()
+const md = leaders.find((l: any) => /medical director/i.test(l.role))
+const don = leaders.find((l: any) => /director of nursing/i.test(l.role))
+const person = (l: any) => ({'@type': 'Person', name: l.name, jobTitle: l.role, worksFor: {'@type': 'NursingHome', name: site.name}})
+const medPage = service && {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: `${service.title} in Dania Beach, FL`,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  about: {'@type': 'MedicalTherapy', name: service.title},
+  publisher: {'@type': 'NursingHome', name: site.name, url: Astro.site?.href},
+  ...(md || don ? {contributor: [md, don].filter(Boolean).map(person)} : {}),
+}
 const crumbs = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -36,12 +49,13 @@ const crumbs = {
 }
 ---
 {kind === 'service' ? (
-  <Base title={`${service.title} in Dania Beach, FL`} description={service.summary} image={service.imageUrl} schema={[crumbs]}>
+  <Base title={`${service.title} in Dania Beach, FL`} description={service.summary} image={service.imageUrl} schema={[crumbs, medPage].filter(Boolean)}>
     <section class="page-hero"><div class="w"><span class="eye" style="color:#5fc2b5">Services</span><h1>{service.title}</h1><p>{service.summary}</p></div></section>
     <section class="sec">
       <div class="w split" style="align-items:flex-start">
         <div class="stack">
           <p class="lead" style="font-size:19px">{service.intro}</p>
+          {(md || don) && <p class="muted" style="font-size:14px">Clinical care at {site.name} is overseen by {[md, don].filter(Boolean).map((l: any) => `${l.name}, ${l.role}`).join(', and ')}.</p>}
           {service.sections.map((sec: any) => (
             <div class="stack" style="gap:12px;margin-top:12px">
               <h2 style="font-size:28px">{sec.heading}</h2>
