@@ -18,15 +18,16 @@ const article = {
   '@type': 'Article',
   headline: post.title,
   datePublished: post.publishedAt,
+  dateModified: post._updatedAt || post.publishedAt,
   author: {'@type': 'Organization', name: post.author || site.name},
   publisher: {'@type': 'Organization', name: site.name},
   image: post.mainImage ? img(post.mainImage, 1200) : undefined,
 }
 ---
 <Base title={post.seoTitle || post.title} description={post.seoDescription || post.excerpt} image={post.mainImage ? img(post.mainImage, 1200) : undefined} schema={[article]}>
-  <section class="page-hero"><div class="w"><h1>{post.title}</h1>{post.publishedAt && <p>{new Date(post.publishedAt).toLocaleDateString('en-US', {dateStyle: 'long'})}</p>}</div></section>
+  <section class="page-hero"><div class="w"><h1>{post.title}</h1><p>By {post.author || `the ${site.name} team`}{post.publishedAt && <> · <time datetime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString('en-US', {dateStyle: 'long'})}</time></>}</p></div></section>
   <section class="sec"><div class="w">
-    {post.mainImage && <img class="photo" src={img(post.mainImage, 1400)} alt="" style="max-width:760px;height:auto;margin-bottom:32px" />}
+    {post.mainImage && <img class="photo" src={img(post.mainImage, 1400)} alt={post.title} style="max-width:760px;height:auto;margin-bottom:32px" />}
     <article class="prose" set:html={portable(post.body)} />
   </div></section>
   {post.faqs?.length > 0 && <Faq faqs={post.faqs} title="Frequently asked questions" phone={site.phone} />}

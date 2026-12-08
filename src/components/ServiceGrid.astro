@@ -5,7 +5,7 @@ const {services} = Astro.props
   {services.map((s: any) => {
     const inner = (
       <>
-        <img src={s.imageUrl} alt="" loading="lazy" width="600" height="400" />
+        <img src={s.imageUrl} alt={s.title} loading="lazy" width="600" height="400" />
         <div class="svc-body">
           <h3 style="font-size:21px">{s.title}</h3>
           <p class="muted" style="font-size:15px;line-height:1.55">{s.summary}</p>

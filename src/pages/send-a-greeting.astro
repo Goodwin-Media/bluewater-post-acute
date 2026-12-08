@@ -8,14 +8,13 @@ import {greetingCards} from '../data/defaults'
     <div class="w" style="max-width:760px">
       <form class="card form" name="greeting" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_website">
         <input type="hidden" name="form-name" value="greeting" />
-        <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
-        <label>Card
-          <select name="card">{greetingCards.map((c) => <option>{c}</option>)}</select>
+        <p class="hp" aria-hidden="true"><label>Leave this empty<input aria-label="Leave this empty" name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+        <label>Card<select aria-label="Card" name="card">{greetingCards.map((c) => <option>{c}</option>)}</select>
         </label>
-        <label>Resident's name<input name="resident" required /></label>
-        <label>Your message<textarea name="message" rows="6" required></textarea></label>
-        <label>From<input name="from_name" autocomplete="name" required /></label>
-        <label>Your email (so we can confirm delivery)<input name="email" type="email" autocomplete="email" /></label>
+        <label>Resident's name<input aria-label="Resident's name" name="resident" required /></label>
+        <label>Your message<textarea aria-label="Your message" name="message" rows="6" required></textarea></label>
+        <label>From<input aria-label="From" name="from_name" autocomplete="name" required /></label>
+        <label>Your email (so we can confirm delivery)<input aria-label="Your email (so we can confirm delivery)" name="email" type="email" autocomplete="email" /></label>
         <button type="submit" class="btn btn-pri">Send greeting</button>
       </form>
     </div>

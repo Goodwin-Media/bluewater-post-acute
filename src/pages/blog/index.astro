@@ -10,7 +10,7 @@ const posts = await getPosts()
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
         {posts.map((p: any) => (
           <a class="card svc" href={`/blog/${p.slug}/`}>
-            {p.mainImage && <img src={img(p.mainImage, 800)} alt="" loading="lazy" />}
+            {p.mainImage && <img src={img(p.mainImage, 800)} alt={p.title} loading="lazy" />}
             <div class="svc-body"><h2 style="font-size:21px">{p.title}</h2>{p.excerpt && <p class="muted" style="font-size:15px">{p.excerpt}</p>}</div>
           </a>
         ))}

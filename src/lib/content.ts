@@ -83,7 +83,10 @@ export type ServiceView = d.Service & {imageUrl: string}
 export async function getServices(): Promise<ServiceView[]> {
   const s = await q<any[]>(`*[_type=="service"]|order(order asc){..., "slug": slug.current}`)
   const list = s && s.length ? s : d.services
-  return list.map((v: any) => ({...v, slug: stegaClean(v.slug), hasPage: stegaClean(v.hasPage), showOnHome: stegaClean(v.showOnHome), sections: v.sections || [], imageUrl: img(v.image, 1200)}))
+  return list.map((v: any) => {
+    const extra = !stegaClean(v.hasPage) && !(v.sections || []).length ? d.extraServicePages[stegaClean(v.slug)] : undefined
+    return extra ? {...v, hasPage: true, intro: v.intro || extra.intro, sections: extra.sections} : v
+  }).map((v: any) => ({...v, slug: stegaClean(v.slug), hasPage: stegaClean(v.hasPage), showOnHome: stegaClean(v.showOnHome), sections: v.sections || [], imageUrl: img(v.image, 1200)}))
 }
 
 export async function getLeaders() {

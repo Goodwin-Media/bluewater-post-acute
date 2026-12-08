@@ -17,7 +17,10 @@ export const site = {
   careersUrl:
     'https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6cce395c-2392-4106-a2e8-7c1489b89156&ccId=9206980123213_2&lang=en_US',
   mapsUrl: 'https://www.google.com/maps/place/440+Phippen+Waiters+Rd,+Dania+Beach,+FL+33004',
-  profiles: [] as string[],
+  profiles: [
+    'https://www.medicare.gov/care-compare/details/nursing-home/105296',
+    'https://npiregistry.cms.hhs.gov/provider-view/1326964941',
+  ] as string[],
 };
 
 export const home = {
@@ -243,6 +246,27 @@ export const extraFaqs = [
   { q: 'Does Bluewater provide rehabilitation after a stroke?', a: 'Yes. Our in-house physical therapists work on strength, mobility and motor control after a stroke, our occupational therapists help residents relearn daily activities, and our speech therapists help restore communication, swallowing and cognition. Each resident gets an individualized plan, and families are welcome to join therapy sessions and caregiver training.' },
   { q: 'Can you provide IV therapy after a hospital stay or surgery?', a: 'Yes. Our nursing team provides IV therapy, including fluids, specialty medications and nutritional supplements as prescribed by your physician, with registered nurses on duty 24 hours a day. Call us to talk through your specific orders before discharge.' },
 ];
+
+// Page content for services that have no page in the CMS yet. Used only when
+// the CMS service exists with "has page" off, so editors can still take over.
+export const extraServicePages: Record<string, {intro: string; sections: {heading: string; text?: string; bullets?: string[]}[]}> = {
+  'iv-therapy': {
+    intro: 'Our nursing team provides IV therapy as prescribed by your physician, so treatment that started in the hospital can continue while you recover, with registered nurses on duty 24 hours a day.',
+    sections: [
+      { heading: 'What IV therapy can include', bullets: ['IV fluids', 'Specialty medications, as prescribed', 'Nutritional supplements, as prescribed'] },
+      { heading: 'Nursing around the clock', text: 'Registered nurses are on duty 24 hours a day, overseen by our Director of Nursing and onsite Medical Director, and work alongside our in-house therapy team so recovery and treatment happen together.' },
+      { heading: 'Coming from the hospital', text: 'Call us before discharge to talk through your IV orders. Our social services team handles the administrative details of the move and supports your family through every step. Medicare and Medicaid are accepted, and we work with many Medicare Advantage and managed care plans.' },
+    ],
+  },
+  'post-hospital-care': {
+    intro: 'Recently discharged but not ready to go home? Post-hospital extended care at Bluewater gives you skilled nursing and therapy under one roof while you get stronger.',
+    sections: [
+      { heading: 'Care under one roof', bullets: ['24-hour skilled nursing with registered nurses on duty', 'In-house physical, occupational and speech therapy', 'Wound care and IV therapy, as prescribed', 'Onsite Medical Director and an on-staff registered dietitian'] },
+      { heading: 'A plan built around your recovery', text: 'Nursing and therapy build an individualized care plan around your goals. Families are welcome in therapy sessions and receive caregiver education and training to prepare for the move home.' },
+      { heading: 'A smooth move from the hospital', text: 'Our social services team takes care of the administrative details and supports your family through the transition. Medicare and Medicaid are accepted, and we work with many Medicare Advantage and managed care plans.' },
+    ],
+  },
+};
 
 export const leaders = [
   { name: 'Joel Connors', role: 'Administrator', bio: 'Joel leads the day-to-day life of the facility, making sure residents and families feel heard, supported and at home.', photo: '/team/joel.jpg' },

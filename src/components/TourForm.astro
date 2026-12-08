@@ -4,23 +4,22 @@ const name = referral ? 'referral' : 'tour'
 ---
 <form class="card form" name={name} method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_website">
   <input type="hidden" name="form-name" value={name} />
-  <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+  <p class="hp" aria-hidden="true"><label>Leave this empty<input aria-label="Leave this empty" name="company_website" tabindex="-1" autocomplete="off" /></label></p>
   <h3 style="font-size:24px">{title}</h3>
   <p class="muted" style="font-size:15px">{note}</p>
-  <label>Your name<input name="name" autocomplete="name" required /></label>
-  <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+  <label>Your name<input aria-label="Your name" name="name" autocomplete="name" required /></label>
+  <label>Phone<input aria-label="Phone" name="phone" type="tel" autocomplete="tel" required /></label>
   {referral ? (
     <>
-      <label>Hospital or organization<input name="organization" autocomplete="organization" /></label>
-      <label>Email<input name="email" type="email" autocomplete="email" /></label>
-      <label>Anticipated admission date (optional)<input name="admit_date" type="date" /></label>
+      <label>Hospital or organization<input aria-label="Hospital or organization" name="organization" autocomplete="organization" /></label>
+      <label>Email<input aria-label="Email" name="email" type="email" autocomplete="email" /></label>
+      <label>Anticipated admission date (optional)<input aria-label="Anticipated admission date (optional)" name="admit_date" type="date" /></label>
     </>
   ) : (
     <>
-      <label>Care is for
-        <select name="care_for"><option>A loved one</option><option>Myself</option><option>A patient I'm referring</option></select>
+      <label>Care is for<select aria-label="Care is for" name="care_for"><option>A loved one</option><option>Myself</option><option>A patient I'm referring</option></select>
       </label>
-      <label>Preferred day (optional)<input name="preferred_day" type="date" /></label>
+      <label>Preferred day (optional)<input aria-label="Preferred day (optional)" name="preferred_day" type="date" /></label>
     </>
   )}
   <button type="submit" class="btn btn-pri">{referral ? 'Send referral request' : 'Request a tour'}</button>

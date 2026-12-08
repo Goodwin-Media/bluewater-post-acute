@@ -27,6 +27,7 @@ const site = await getSite()
 const tel = telHref(site.phone)
 const page = kind === 'page' ? await getPage(Astro.params.slug!) : null
 const leaders = await getLeaders()
+const updated = service?._updatedAt ? new Date(service._updatedAt) : null
 const md = leaders.find((l: any) => /medical director/i.test(l.role))
 const don = leaders.find((l: any) => /director of nursing/i.test(l.role))
 const person = (l: any) => ({'@type': 'Person', name: l.name, jobTitle: l.role, worksFor: {'@type': 'NursingHome', name: site.name}})
@@ -36,6 +37,7 @@ const medPage = service && {
   name: `${service.title} in Dania Beach, FL`,
   url: new URL(Astro.url.pathname, Astro.site).href,
   about: {'@type': 'MedicalTherapy', name: service.title},
+  ...(updated ? {dateModified: updated.toISOString()} : {}),
   publisher: {'@type': 'NursingHome', name: site.name, url: Astro.site?.href},
   ...(md || don ? {contributor: [md, don].filter(Boolean).map(person)} : {}),
 }
@@ -55,7 +57,7 @@ const crumbs = {
       <div class="w split" style="align-items:flex-start">
         <div class="stack">
           <p class="lead" style="font-size:19px">{service.intro}</p>
-          {(md || don) && <p class="muted" style="font-size:14px">Clinical care at {site.name} is overseen by {[md, don].filter(Boolean).map((l: any) => `${l.name}, ${l.role}`).join(', and ')}.</p>}
+          {(md || don) && <p class="muted" style="font-size:14px">Clinical care at {site.name} is overseen by {[md, don].filter(Boolean).map((l: any) => `${l.name}, ${l.role}`).join(', and ')}.{updated && <> Last updated <time datetime={updated.toISOString().slice(0, 10)}>{updated.toLocaleDateString('en-US', {dateStyle: 'long', timeZone: 'UTC'})}</time>.</>}</p>}
           {service.sections.map((sec: any) => (
             <div class="stack" style="gap:12px;margin-top:12px">
               <h2 style="font-size:28px">{sec.heading}</h2>
@@ -65,7 +67,7 @@ const crumbs = {
           ))}
         </div>
         <div class="stack" style="position:sticky;top:110px">
-          <img class="photo" src={service.imageUrl} alt="" style="height:320px" />
+          <img class="photo" src={service.imageUrl} alt={`${service.title} at ${site.name}`} style="height:320px" />
           <div class="card" style="padding:24px" >
             <h3 style="font-size:22px;margin-bottom:8px">Questions about {service.title.toLowerCase()}?</h3>
             <p class="muted" style="margin-bottom:16px">Talk with our admissions team. Medicare and Medicaid accepted.</p>
