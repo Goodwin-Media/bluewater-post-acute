@@ -17,7 +17,7 @@ const team = await getLeaders()
 const fullTitle = title ? `${title} | ${s.name}` : `${s.name} | Skilled Nursing & Rehab in Dania Beach, FL`
 const desc =
   description ||
-  `${s.name} is an ${s.beds}-bed skilled nursing and short-term rehabilitation facility in Dania Beach, Florida, with registered nurses 24/7 and in-house physical, occupational and speech therapy.`
+  `${s.beds}-bed skilled nursing and short-term rehab in Dania Beach, FL. Registered nurses 24/7, in-house PT, OT and speech therapy. Medicare and Medicaid accepted.`
 const canonical = new URL(Astro.url.pathname, Astro.site).href
 const ogImage = image ? new URL(image, Astro.site).href : new URL('/seed/hero.jpg', Astro.site).href
 const tel = `tel:${s.phone.replace(/[^\d+]/g, '').replace(/^(\d{10})$/, '+1$1')}`
