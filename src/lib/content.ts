@@ -106,7 +106,18 @@ export async function getPage(slug: string) {
   return {title: f.title, blocks: null, lines: f.body}
 }
 
+// Articles kept in the repo (src/data/posts/*.md). The file name is the slug.
+// A Sanity post with the same slug replaces the repo version.
+const repoPosts = Object.entries(import.meta.glob<any>('../data/posts/*.md', {eager: true})).map(([file, m]) => ({
+  ...m.frontmatter,
+  slug: file.split('/').pop()!.replace(/\.md$/, ''),
+  html: m.compiledContent,
+}))
+
 export async function getPosts() {
   const posts = (await q<any[]>(`*[_type=="post" && defined(slug.current)]|order(publishedAt desc){..., "slug": slug.current}`)) || []
-  return posts.map((p: any) => ({...p, slug: stegaClean(p.slug)}))
+  const cms = posts.map((p: any) => ({...p, slug: stegaClean(p.slug)}))
+  const taken = new Set(cms.map((p) => p.slug))
+  const repo = await Promise.all(repoPosts.filter((p) => !taken.has(p.slug)).map(async (p) => ({...p, html: await p.html()})))
+  return [...cms, ...repo].sort((a, b) => Date.parse(stegaClean(b.publishedAt) || 0) - Date.parse(stegaClean(a.publishedAt) || 0))
 }
